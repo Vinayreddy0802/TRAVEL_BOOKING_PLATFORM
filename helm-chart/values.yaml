@@ -1,0 +1,36 @@
+mysql:
+  image: mysql:8.0
+  storage: 5Gi
+  rootPassword: root
+  database: ecommerce
+
+backend:
+  image: vinay32111/travelsathi-backend:v1    # ✅ your backend image
+  replicas: 2
+  port: 8080
+  #nodePort: 30083
+
+frontend:
+ 
+  image: vinay32111/travelsathi-frontend:v2
+  # ✅ your frontend image
+  replicas: 2
+  port: 8080
+  #nodePort: 30082
+
+ingress:
+  enabled: true
+  host: ecommerce.local
+
+autoscaling:
+  backend:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 60
+
+  frontend:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 60
